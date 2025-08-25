@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<htm    {% if section == 'home' %}
+        <h1>Welcome to My Website</h1>
+        <p>Welcome to our platform. We're excited to have you here!</p>
+        <img src="{{ url_for('static', filename='images/home.jpg') }}" alt="Welcome Image">
+    {% elif section == 'contact' %}
+        <h1>Contact Us</h1>
+        <p>Get in touch with us:</p>
+        <p>Email: contact@example.com</p>
+        <p>Phone: (123) 456-7890</p>
+        <p>Address: 123 Main Street, City, Country</p>
+    {% elif section == 'about' %}
+        <h1>About Us</h1>
+        <p>We are a passionate team dedicated to creating amazing web experiences.</p>
+        <p>Our mission is to provide innovative solutions for our users.</p>
+    {% elif section == 'projects' %}
+        <h1>Our Projects</h1>
+        <p>Here are some of our featured projects:</p>
+        <ul>
+            <li>Project 1 - Web Development</li>
+            <li>Project 2 - Mobile Apps</li>
+            <li>Project 3 - Cloud Solutions</li>
+        </ul>
+    {% elif section == 'plane' %}
+        <h1>Plane Section</h1>
+        <p>Welcome to our aviation section!</p>
+        <img src="{{ url_for('static', filename='images/plane.jpg') }}" alt="Plane Image">
+    {% endif %}ead>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">My Website</div>
+    <div class="links">
+        <a href="{{ url_for('dashboard', section='home') }}">Home</a>
+        <a href="{{ url_for('dashboard', section='contact') }}">Contact</a>
+        <a href="{{ url_for('dashboard', section='about') }}">About</a>
+        <a href="{{ url_for('dashboard', section='projects') }}">Projects</a>
+        <a href="{{ url_for('dashboard', section='plane') }}">Plane</a>
+    </div>
+</div>
+
+<div class="content">
+    {% if section == 'home' %}
+        <h1>Welcome to Home</h1>
+        <p>This is your dashboard's home section.</p>
+    {% elif section == 'contact' %}
+        <h1>Contact Us</h1>
+        <p>Here’s how you can reach us...</p>
+    {% elif section == 'about' %}
+        <h1>About Page</h1>
+        <p>All about our website...</p>
+    {% elif section == 'projects' %}
+        <h1>Projects</h1>
+        <p>Details of your projects go here.</p>
+    {% elif section == 'plane' %}
+        <h1>Plane</h1>
+        <p>This section is about planes.</p>
+    {% endif %}
+</div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[run]
+source = DhawalaRajakaruna
+omit = 
+    tests/*
+    autoapp.py
+
